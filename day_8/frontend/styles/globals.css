@@ -8,7 +8,7 @@
   --bg-primary: #0a0a0f;
   --bg-secondary: #151520;
   --bg-panel: #1a1a2e;
-  
+
   /* Accents */
   --gold-primary: #d4af37;
   --gold-light: #f4d03f;
@@ -16,20 +16,20 @@
   --purple-primary: #6b21a8;
   --purple-light: #9333ea;
   --purple-dark: #581c87;
-  
+
   /* Status Colors */
   --red-health: #dc2626;
   --red-critical: #ef4444;
   --green-success: #22c55e;
   --blue-mana: #3b82f6;
-  
+
   /* Text */
   --text-primary: #f5f5f5;
   --text-secondary: #a1a1aa;
-  
+
   /* Borders & Effects */
   --border-ornate: linear-gradient(135deg, #d4af37, #8b6914, #d4af37);
-  
+
   /* Shadcn/Base overrides */
   --background: var(--bg-primary);
   --foreground: var(--text-primary);
@@ -81,11 +81,16 @@
   }
   body {
     @apply bg-bg-primary text-text-primary font-crimson;
-    background-image: 
+    background-image:
       radial-gradient(circle at 50% 0%, rgba(107, 33, 168, 0.15), transparent 50%),
       radial-gradient(circle at 0% 100%, rgba(212, 175, 55, 0.05), transparent 40%);
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-cinzel text-gold-primary;
   }
 }
@@ -94,7 +99,7 @@
   .text-glow {
     text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
   }
-  
+
   .text-glow-purple {
     text-shadow: 0 0 10px rgba(147, 51, 234, 0.5);
   }
@@ -111,36 +116,53 @@
   .ornate-border::before {
     content: '';
     position: absolute;
-    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
     background: linear-gradient(45deg, var(--gold-dark), transparent, var(--gold-dark));
     z-index: -1;
     border-radius: inherit;
   }
-  
+
   .scrollbar-hide::-webkit-scrollbar {
-      display: none;
+    display: none;
   }
-  
+
   .scrollbar-hide {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 
 /* Custom Animations */
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 5px var(--gold-dark); }
-  50% { box-shadow: 0 0 20px var(--gold-light); }
+  0%,
+  100% {
+    box-shadow: 0 0 5px var(--gold-dark);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--gold-light);
+  }
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 .animate-float {
@@ -152,7 +174,7 @@
 }
 
 .animate-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
   background-size: 200% 100%;
   animation: shimmer 2s infinite;
 }

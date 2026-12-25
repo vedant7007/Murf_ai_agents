@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, HTMLMotionProps } from 'framer-motion';
+import { type HTMLMotionProps, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 interface OrnateButtonProps extends HTMLMotionProps<'button'> {
@@ -34,7 +34,7 @@ export function OrnateButton({
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       className={cn(
-        'relative font-cinzel font-bold uppercase tracking-wider border-2 transition-all duration-300',
+        'font-cinzel relative border-2 font-bold tracking-wider uppercase transition-all duration-300',
         'before:absolute before:inset-0 before:bg-white/20 before:opacity-0 hover:before:opacity-100',
         variants[variant],
         sizes[size],
@@ -44,11 +44,11 @@ export function OrnateButton({
       {...props}
     >
       {/* Corner Decorations */}
-      <span className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-current opacity-50" />
-      <span className="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-current opacity-50" />
-      <span className="absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-current opacity-50" />
-      <span className="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-current opacity-50" />
-      
+      <span className="absolute top-0 left-0 h-2 w-2 border-t-2 border-l-2 border-current opacity-50" />
+      <span className="absolute top-0 right-0 h-2 w-2 border-t-2 border-r-2 border-current opacity-50" />
+      <span className="absolute bottom-0 left-0 h-2 w-2 border-b-2 border-l-2 border-current opacity-50" />
+      <span className="absolute right-0 bottom-0 h-2 w-2 border-r-2 border-b-2 border-current opacity-50" />
+
       <span className="relative z-10 flex items-center justify-center gap-2">
         {children as React.ReactNode}
       </span>

@@ -3,9 +3,9 @@
 import { useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useRoomContext } from '@livekit/components-react';
-import { useSession } from '@/components/app/session-provider';
 import { RPGSessionView } from '@/components/app/rpg-session-view';
 import { RPGWelcomeView } from '@/components/app/rpg-welcome-view';
+import { useSession } from '@/components/app/session-provider';
 
 const MotionWelcomeView = motion.create(RPGWelcomeView);
 const MotionSessionView = motion.create(RPGSessionView);

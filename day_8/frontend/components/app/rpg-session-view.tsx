@@ -3,15 +3,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { AppConfig } from '@/app-config';
+import {
+  AgentControlBar,
+  type ControlBarControls,
+} from '@/components/livekit/agent-control-bar/agent-control-bar';
 import { useChatMessages } from '@/hooks/useChatMessages';
 import { useConnectionTimeout } from '@/hooks/useConnectionTimout';
 import { useDebugMode } from '@/hooks/useDebug';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from '../livekit/scroll-area/scroll-area';
-import {
-  AgentControlBar,
-  type ControlBarControls,
-} from '@/components/livekit/agent-control-bar/agent-control-bar';
 
 const IN_DEVELOPMENT = process.env.NODE_ENV !== 'production';
 
@@ -116,7 +116,8 @@ export const RPGSessionView = ({
   }, [messages]);
 
   const hpPercentage = (gameState.player.hp / gameState.player.max_hp) * 100;
-  const hpColor = hpPercentage > 70 ? 'bg-green-500' : hpPercentage > 30 ? 'bg-yellow-500' : 'bg-red-500';
+  const hpColor =
+    hpPercentage > 70 ? 'bg-green-500' : hpPercentage > 30 ? 'bg-yellow-500' : 'bg-red-500';
 
   const classIcons: Record<string, string> = {
     Warrior: '⚔️',
@@ -147,7 +148,6 @@ export const RPGSessionView = ({
     >
       {/* Main RPG Grid Layout */}
       <div className="grid h-full grid-cols-12 gap-4 p-4">
-
         {/* LEFT PANEL - Character Sheet */}
         <div className="col-span-3 space-y-4">
           <div className="rounded-lg border-2 border-yellow-500/50 bg-black/40 p-4 shadow-[0_0_20px_rgba(234,179,8,0.3)] backdrop-blur-sm">
@@ -179,7 +179,7 @@ export const RPGSessionView = ({
 
             {/* Stats */}
             <div className="mb-4 space-y-2">
-              <h3 className="mb-2 text-sm font-bold uppercase text-yellow-500">Stats</h3>
+              <h3 className="mb-2 text-sm font-bold text-yellow-500 uppercase">Stats</h3>
               <div className="grid grid-cols-2 gap-2">
                 <div className="flex items-center justify-between rounded bg-black/40 px-2 py-1">
                   <span className="text-xs text-gray-400">STR</span>
@@ -187,7 +187,9 @@ export const RPGSessionView = ({
                 </div>
                 <div className="flex items-center justify-between rounded bg-black/40 px-2 py-1">
                   <span className="text-xs text-gray-400">INT</span>
-                  <span className="font-bold text-white">{gameState.player.stats.intelligence}</span>
+                  <span className="font-bold text-white">
+                    {gameState.player.stats.intelligence}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between rounded bg-black/40 px-2 py-1">
                   <span className="text-xs text-gray-400">LUK</span>
@@ -208,16 +210,16 @@ export const RPGSessionView = ({
 
             {/* Status */}
             <div className="mb-4">
-              <h3 className="mb-2 text-sm font-bold uppercase text-yellow-500">Status</h3>
+              <h3 className="mb-2 text-sm font-bold text-yellow-500 uppercase">Status</h3>
               <div className="flex items-center gap-2 rounded bg-black/40 p-2">
                 <span>{statusIcons[gameState.player.status]}</span>
-                <span className="capitalize text-white">{gameState.player.status}</span>
+                <span className="text-white capitalize">{gameState.player.status}</span>
               </div>
             </div>
 
             {/* Location */}
             <div>
-              <h3 className="mb-2 text-sm font-bold uppercase text-yellow-500">Location</h3>
+              <h3 className="mb-2 text-sm font-bold text-yellow-500 uppercase">Location</h3>
               <div className="rounded bg-black/40 p-2 text-sm text-purple-300">
                 📍 {gameState.world.current_location}
               </div>
@@ -234,7 +236,9 @@ export const RPGSessionView = ({
                 <h2 className="text-2xl font-bold text-yellow-500" style={{ fontFamily: 'serif' }}>
                   ⚔️ Realm of Vroskit
                 </h2>
-                <p className="text-sm text-purple-300">The Voice of Vroskit guides your adventure...</p>
+                <p className="text-sm text-purple-300">
+                  The Voice of Vroskit guides your adventure...
+                </p>
               </div>
 
               {/* Messages */}
@@ -267,7 +271,7 @@ export const RPGSessionView = ({
                           {new Date(msg.timestamp).toLocaleTimeString()}
                         </span>
                       </div>
-                      <p className="whitespace-pre-wrap leading-relaxed">{msg.message}</p>
+                      <p className="leading-relaxed whitespace-pre-wrap">{msg.message}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -309,7 +313,10 @@ export const RPGSessionView = ({
             </h3>
             <div className="space-y-3">
               {gameState.quests.map((quest, idx) => (
-                <div key={idx} className="rounded-lg border border-purple-500/30 bg-purple-900/20 p-2">
+                <div
+                  key={idx}
+                  className="rounded-lg border border-purple-500/30 bg-purple-900/20 p-2"
+                >
                   <p className="mb-1 text-sm font-semibold text-purple-200">{quest.name}</p>
                   <div className="h-2 overflow-hidden rounded-full bg-black/60">
                     <motion.div
@@ -319,7 +326,9 @@ export const RPGSessionView = ({
                       transition={{ duration: 0.5 }}
                     />
                   </div>
-                  <p className="mt-1 text-xs capitalize text-gray-400">{quest.status.replace('_', ' ')}</p>
+                  <p className="mt-1 text-xs text-gray-400 capitalize">
+                    {quest.status.replace('_', ' ')}
+                  </p>
                 </div>
               ))}
             </div>

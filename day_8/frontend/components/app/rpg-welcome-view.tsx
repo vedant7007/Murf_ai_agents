@@ -127,7 +127,7 @@ export function RPGWelcomeView({
             rotate: [0, 5, 0, -5, 0],
           }}
           transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' as const }}
-          className="absolute -left-20 top-0 text-6xl opacity-20"
+          className="absolute top-0 -left-20 text-6xl opacity-20"
         >
           🐉
         </motion.div>

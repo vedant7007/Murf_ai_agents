@@ -1,7 +1,7 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 interface DiceRollProps {
@@ -37,35 +37,42 @@ export function DiceRoll({ result, isRolling, onComplete }: DiceRollProps) {
           initial={{ scale: 0, opacity: 0, rotate: -180 }}
           animate={{ scale: 1, opacity: 1, rotate: 0 }}
           exit={{ scale: 0, opacity: 0, rotate: 180 }}
-          className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none"
+          className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center"
         >
           <div className="relative">
             {/* Glow Effect */}
-            <div className={cn(
-              "absolute inset-0 blur-xl rounded-full opacity-50",
-              isCriticalSuccess ? "bg-gold-primary" : 
-              isCriticalFail ? "bg-red-600" : "bg-purple-primary"
-            )} />
+            <div
+              className={cn(
+                'absolute inset-0 rounded-full opacity-50 blur-xl',
+                isCriticalSuccess
+                  ? 'bg-gold-primary'
+                  : isCriticalFail
+                    ? 'bg-red-600'
+                    : 'bg-purple-primary'
+              )}
+            />
 
             {/* Dice Shape (Hexagon approximation) */}
             <motion.div
               animate={isRolling ? { rotate: 360 } : { rotate: 0 }}
-              transition={isRolling ? { duration: 0.5, repeat: Infinity, ease: "linear" } : { type: "spring" }}
+              transition={
+                isRolling ? { duration: 0.5, repeat: Infinity, ease: 'linear' } : { type: 'spring' }
+              }
               className={cn(
-                "w-32 h-32 flex items-center justify-center relative",
-                "bg-gradient-to-br from-bg-panel to-black border-2",
-                "clip-path-hexagon shadow-2xl",
-                isCriticalSuccess ? "border-gold-primary text-gold-primary" :
-                isCriticalFail ? "border-red-600 text-red-600" :
-                "border-purple-primary text-purple-primary"
+                'relative flex h-32 w-32 items-center justify-center',
+                'from-bg-panel border-2 bg-gradient-to-br to-black',
+                'clip-path-hexagon shadow-2xl',
+                isCriticalSuccess
+                  ? 'border-gold-primary text-gold-primary'
+                  : isCriticalFail
+                    ? 'border-red-600 text-red-600'
+                    : 'border-purple-primary text-purple-primary'
               )}
               style={{
-                clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)"
+                clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
               }}
             >
-              <span className="font-pirata text-5xl font-bold z-10">
-                {displayNumber}
-              </span>
+              <span className="font-pirata z-10 text-5xl font-bold">{displayNumber}</span>
             </motion.div>
 
             {/* Result Text */}
@@ -74,15 +81,19 @@ export function DiceRoll({ result, isRolling, onComplete }: DiceRollProps) {
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 50, opacity: 1 }}
                 className={cn(
-                  "absolute top-full left-1/2 -translate-x-1/2 whitespace-nowrap font-cinzel font-bold text-2xl text-glow",
-                  isCriticalSuccess ? "text-gold-primary" :
-                  isCriticalFail ? "text-red-600" :
-                  "text-white"
+                  'font-cinzel text-glow absolute top-full left-1/2 -translate-x-1/2 text-2xl font-bold whitespace-nowrap',
+                  isCriticalSuccess
+                    ? 'text-gold-primary'
+                    : isCriticalFail
+                      ? 'text-red-600'
+                      : 'text-white'
                 )}
               >
-                {isCriticalSuccess ? "CRITICAL SUCCESS!" :
-                 isCriticalFail ? "CRITICAL FAILURE!" :
-                 "ROLL RESULT"}
+                {isCriticalSuccess
+                  ? 'CRITICAL SUCCESS!'
+                  : isCriticalFail
+                    ? 'CRITICAL FAILURE!'
+                    : 'ROLL RESULT'}
               </motion.div>
             )}
           </div>

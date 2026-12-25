@@ -40,7 +40,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
         cinzel.variable,
         crimson.variable,
         pirata.variable,
-        'scroll-smooth font-sans antialiased dark'
+        'dark scroll-smooth font-sans antialiased'
       )}
     >
       <head>

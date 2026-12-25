@@ -24,7 +24,7 @@ export function MagicParticles() {
       options={{
         background: {
           color: {
-            value: "transparent",
+            value: 'transparent',
           },
         },
         fpsLimit: 120,
@@ -32,7 +32,7 @@ export function MagicParticles() {
           events: {
             onHover: {
               enable: true,
-              mode: "repulse",
+              mode: 'repulse',
             },
           },
           modes: {
@@ -44,20 +44,20 @@ export function MagicParticles() {
         },
         particles: {
           color: {
-            value: "#d4af37",
+            value: '#d4af37',
           },
           links: {
-            color: "#d4af37",
+            color: '#d4af37',
             distance: 150,
             enable: true,
             opacity: 0.2,
             width: 1,
           },
           move: {
-            direction: "none",
+            direction: 'none',
             enable: true,
             outModes: {
-              default: "bounce",
+              default: 'bounce',
             },
             random: true,
             speed: 1,
@@ -76,11 +76,11 @@ export function MagicParticles() {
             animation: {
               enable: true,
               speed: 1,
-              sync: false
-            }
+              sync: false,
+            },
           },
           shape: {
-            type: "circle",
+            type: 'circle',
           },
           size: {
             value: { min: 1, max: 3 },
