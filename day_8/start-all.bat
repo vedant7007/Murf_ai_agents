@@ -28,16 +28,16 @@ timeout /t 5 /nobreak >nul
 echo.
 echo [2/3] Starting Backend Agent...
 echo ========================================
-cd ten-days-of-voice-agents-2025\backend
+cd backend
 if not exist ".venv" (
     echo ERROR: Virtual environment not found!
     echo Run: python -m venv .venv
-    cd ..\..
+    cd ..
     pause
     exit /b 1
 )
 start "Backend Agent" cmd /k "echo Starting Game Master Agent... && .venv\Scripts\activate && python src/agent.py dev"
-cd ..\..
+cd ..
 
 echo Waiting for agent to initialize...
 timeout /t 3 /nobreak >nul
@@ -45,9 +45,9 @@ timeout /t 3 /nobreak >nul
 echo.
 echo [3/3] Starting Frontend...
 echo ========================================
-cd ten-days-of-voice-agents-2025\frontend
+cd frontend
 start "Frontend Server" cmd /k "echo Starting Frontend... && npm run dev"
-cd ..\..
+cd ..
 
 echo.
 echo ========================================

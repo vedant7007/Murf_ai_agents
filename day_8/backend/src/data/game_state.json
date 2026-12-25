@@ -1,0 +1,127 @@
+{
+  "player": {
+    "name": "John",
+    "class": "Mage",
+    "hp": 74,
+    "max_hp": 80,
+    "stats": {
+      "strength": 8,
+      "intelligence": 15,
+      "luck": 10,
+      "agility": 10
+    },
+    "inventory": [
+      {
+        "id": "iron_sword",
+        "name": "Iron Sword",
+        "type": "weapon",
+        "damage": 10,
+        "value": 50
+      },
+      {
+        "id": "health_potion",
+        "name": "Health Potion",
+        "type": "consumable",
+        "effect": "restore_hp",
+        "value": 25,
+        "hp_restore": 30
+      },
+      {
+        "id": "iron_sword",
+        "name": "Iron Sword",
+        "type": "weapon",
+        "damage": 10,
+        "value": 50
+      },
+      {
+        "id": "health_potion",
+        "name": "Health Potion",
+        "type": "consumable",
+        "effect": "restore_hp",
+        "value": 25,
+        "hp_restore": 30
+      },
+      {
+        "id": "iron_sword",
+        "name": "Iron Sword",
+        "type": "weapon",
+        "damage": 10,
+        "value": 50
+      },
+      {
+        "id": "health_potion",
+        "name": "Health Potion",
+        "type": "consumable",
+        "effect": "restore_hp",
+        "value": 25,
+        "hp_restore": 30
+      },
+      {
+        "id": "wooden_staff",
+        "name": "Wooden Staff",
+        "type": "weapon",
+        "damage": 4,
+        "value": 15
+      },
+      {
+        "id": "health_potion",
+        "name": "Health Potion",
+        "type": "consumable",
+        "effect": "restore_hp",
+        "value": 25,
+        "hp_restore": 30
+      }
+    ],
+    "gold": 150,
+    "status": "healthy"
+  },
+  "world": {
+    "current_location": "Darkwood Forest",
+    "discovered_locations": [
+      "Village of Eldergrove",
+      "Darkwood Forest"
+    ],
+    "time_of_day": "morning"
+  },
+  "npcs": {
+    "elder_morath": {
+      "name": "Elder Morath",
+      "attitude": "friendly",
+      "alive": true,
+      "met": true
+    },
+    "blacksmith_gorn": {
+      "name": "Gorn the Blacksmith",
+      "attitude": "neutral",
+      "alive": true,
+      "met": false
+    },
+    "mysterious_stranger": {
+      "name": "Mysterious Stranger",
+      "attitude": "unknown",
+      "alive": true,
+      "met": false
+    },
+    "dragon_lord_vroskit": {
+      "name": "Dragon Lord Vroskit",
+      "attitude": "hostile",
+      "alive": true,
+      "met": false
+    }
+  },
+  "quests": {
+    "main_quest": {
+      "name": "Defeat the Dragon Lord Vroskit",
+      "status": "in_progress",
+      "progress": 25
+    },
+    "find_ancient_sword": {
+      "name": "Find the Ancient Sword of Light",
+      "status": "not_started",
+      "progress": 0
+    }
+  },
+  "events": [],
+  "story_phase": "main_story",
+  "turn_count": 4
+}

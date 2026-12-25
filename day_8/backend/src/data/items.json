@@ -1,0 +1,20 @@
+{
+  "weapons": [
+    {"id": "rusty_sword", "name": "Rusty Sword", "type": "weapon", "damage": 5, "value": 10},
+    {"id": "iron_sword", "name": "Iron Sword", "type": "weapon", "damage": 10, "value": 50},
+    {"id": "ancient_sword", "name": "Ancient Sword of Light", "type": "weapon", "damage": 25, "value": 500, "special": "bonus vs dragons"},
+    {"id": "wooden_staff", "name": "Wooden Staff", "type": "weapon", "damage": 4, "value": 15},
+    {"id": "fire_staff", "name": "Staff of Flames", "type": "weapon", "damage": 15, "value": 200, "special": "fire magic"},
+    {"id": "daggers", "name": "Twin Daggers", "type": "weapon", "damage": 8, "value": 40}
+  ],
+  "armor": [
+    {"id": "leather_armor", "name": "Leather Armor", "type": "armor", "defense": 5, "value": 30},
+    {"id": "chainmail", "name": "Chainmail", "type": "armor", "defense": 10, "value": 100},
+    {"id": "dragon_scale", "name": "Dragon Scale Armor", "type": "armor", "defense": 20, "value": 1000}
+  ],
+  "consumables": [
+    {"id": "health_potion", "name": "Health Potion", "type": "consumable", "effect": "restore_hp", "value": 25, "hp_restore": 30},
+    {"id": "strength_elixir", "name": "Strength Elixir", "type": "consumable", "effect": "boost_strength", "value": 50},
+    {"id": "luck_charm", "name": "Lucky Charm", "type": "consumable", "effect": "boost_luck", "value": 40}
+  ]
+}

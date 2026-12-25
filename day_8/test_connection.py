@@ -6,7 +6,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 # Load environment variables
-env_path = Path(__file__).parent / "ten-days-of-voice-agents-2025" / "backend" / ".env"
+env_path = Path(__file__).parent / "backend" / ".env"
 load_dotenv(env_path)
 
 print("=" * 60)
